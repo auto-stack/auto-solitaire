@@ -2,8 +2,8 @@ store KlondikeStore {
     model {
         var skin_mode str = "vector"
         var skin_label str = "自绘矢量排版 (Vector)"
-        var btn_vector_class str = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm"
-        var btn_svg_class str = "px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+        var btn_vector_class str = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-primary-foreground shadow-sm"
+        var btn_svg_class str = "px-3 py-1.5 rounded-lg text-xs font-semibold border border-border hover:bg-secondary/60"
 
         var seed int = 12345
         var stock_cards = []
@@ -49,7 +49,7 @@ store KlondikeStore {
 
         var undo_stack = []
         var can_undo bool = false
-        var undo_btn_class str = "px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-700 text-slate-500 cursor-not-allowed opacity-50"
+        var undo_btn_class str = "px-3 py-1.5 rounded-lg text-xs font-medium border border-border text-muted-foreground cursor-not-allowed opacity-50"
 
         var stock_count int = 24
         var stock_count_label str = "24"
@@ -123,7 +123,7 @@ store KlondikeStore {
             .game_state = "playing"
             .undo_stack = []
             .can_undo = false
-            .undo_btn_class = "px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-700 text-slate-500 cursor-not-allowed opacity-50"
+            .undo_btn_class = "px-3 py-1.5 rounded-lg text-xs font-medium border border-border text-muted-foreground cursor-not-allowed opacity-50"
             .ClearSelection()
 
             // 1. 初始化 52 张标准牌
@@ -202,7 +202,7 @@ store KlondikeStore {
             .game_state = "playing"
             .undo_stack = []
             .can_undo = false
-            .undo_btn_class = "px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-700 text-slate-500 cursor-not-allowed opacity-50"
+            .undo_btn_class = "px-3 py-1.5 rounded-lg text-xs font-medium border border-border text-muted-foreground cursor-not-allowed opacity-50"
             .ClearSelection()
 
             .stock_cards = []
@@ -269,12 +269,12 @@ store KlondikeStore {
             .skin_mode = mode
             if mode == "vector" {
                 .skin_label = "自绘矢量排版 (Vector)"
-                .btn_vector_class = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm"
-                .btn_svg_class = "px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+                .btn_vector_class = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-primary-foreground shadow-sm"
+                .btn_svg_class = "px-3 py-1.5 rounded-lg text-xs font-semibold border border-border hover:bg-secondary/60"
             } else {
                 .skin_label = "外部 SVG 素材包 (SVG Skin)"
-                .btn_vector_class = "px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
-                .btn_svg_class = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm"
+                .btn_vector_class = "px-3 py-1.5 rounded-lg text-xs font-semibold border border-border hover:bg-secondary/60"
+                .btn_svg_class = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-primary-foreground shadow-sm"
             }
             .RebuildCards()
         }
@@ -338,7 +338,7 @@ store KlondikeStore {
                 moves: .moves
             })
             .can_undo = true
-            .undo_btn_class = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700 cursor-pointer shadow-sm"
+            .undo_btn_class = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border cursor-pointer shadow-sm"
         }
 
         .Undo -> {
@@ -372,7 +372,7 @@ store KlondikeStore {
 
             if .undo_stack.len() == 0 {
                 .can_undo = false
-                .undo_btn_class = "px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-700 text-slate-500 cursor-not-allowed opacity-50"
+                .undo_btn_class = "px-3 py-1.5 rounded-lg text-xs font-medium border border-border text-muted-foreground cursor-not-allowed opacity-50"
             }
             .RebuildCards()
         }
@@ -1094,9 +1094,9 @@ store KlondikeStore {
                 var w_sel bool = (.sel_source == "waste")
                 // 步骤1：选中高亮——indigo 描边 + ring + 上移 2px（不改 CardFace 渲染）
                 var w_cclass str = if w_sel {
-                    "w-[76px] h-[106px] rounded-lg bg-gradient-to-br from-white via-white to-slate-50 border-2 border-indigo-600 text-slate-900 justify-between shadow-2xl relative cursor-pointer select-none ring-4 ring-indigo-400/60 z-30 -mt-0.5"
+                    "w-[76px] h-[106px] rounded-lg bg-gradient-to-br from-white via-white to-slate-50 border-2 border-primary text-slate-900 justify-between shadow-2xl relative cursor-pointer select-none ring-4 ring-primary/60 z-30 -mt-0.5"
                 } else {
-                    "w-[76px] h-[106px] rounded-lg bg-gradient-to-br from-white via-white to-slate-50 hover:bg-slate-50 border border-slate-200 text-slate-900 justify-between shadow-md relative cursor-pointer select-none hover:border-slate-300"
+                    "w-[76px] h-[106px] rounded-lg bg-gradient-to-br from-white via-white to-slate-50 hover:bg-slate-50 border border-border text-slate-900 justify-between shadow-md relative cursor-pointer select-none hover:border-primary/50"
                 }
 
                 .waste_card = {
@@ -1124,7 +1124,7 @@ store KlondikeStore {
                     court_badge: "",
                     is_face_down: false,
                     is_selected: false,
-                    card_class: "w-[76px] h-[106px] rounded-lg border-2 border-dashed border-emerald-600/30 bg-emerald-950/20 items-center justify-center relative p-1.5",
+                    card_class: "w-[76px] h-[106px] rounded-lg border-2 border-dashed border-border bg-background/40 items-center justify-center relative p-1.5",
                     svg_src: ""
                 }
             }
@@ -1165,9 +1165,9 @@ store KlondikeStore {
                     var f_sel bool = (.sel_source == "foundation" && .sel_col == fi)
                     // 步骤1：选中高亮
                     var f_class str = if f_sel {
-                        "w-[76px] h-[106px] rounded-lg bg-gradient-to-br from-white via-white to-slate-50 border-2 border-indigo-600 text-slate-900 justify-between relative shadow-xl ring-4 ring-indigo-400/60 select-none cursor-pointer z-30 -mt-0.5"
+                        "w-[76px] h-[106px] rounded-lg bg-gradient-to-br from-white via-white to-slate-50 border-2 border-primary text-slate-900 justify-between relative shadow-xl ring-4 ring-primary/60 select-none cursor-pointer z-30 -mt-0.5"
                     } else {
-                        "w-[76px] h-[106px] rounded-lg bg-gradient-to-br from-white via-white to-slate-50 hover:bg-slate-50 border border-slate-200 text-slate-900 justify-between relative shadow-md select-none cursor-pointer hover:border-slate-300"
+                        "w-[76px] h-[106px] rounded-lg bg-gradient-to-br from-white via-white to-slate-50 hover:bg-slate-50 border border-border text-slate-900 justify-between relative shadow-md select-none cursor-pointer hover:border-primary/50"
                     }
 
                     new_slots.push({
@@ -1196,7 +1196,7 @@ store KlondikeStore {
                         is_court: false,
                         court_badge: "",
                         is_selected: false,
-                        slot_class: "w-[76px] h-[106px] rounded-lg border-2 border-dashed border-emerald-500/40 bg-emerald-950/20 items-center justify-center relative p-1.5 cursor-pointer",
+                        slot_class: "w-[76px] h-[106px] rounded-lg border-2 border-dashed border-border bg-background/40 items-center justify-center relative p-1.5 cursor-pointer",
                         svg_src: ""
                     })
                 }
@@ -1271,9 +1271,9 @@ store KlondikeStore {
                             card_style = "w-[76px] h-[106px] p-0 rounded-lg bg-transparent border-0 items-center justify-center relative select-none overflow-hidden cursor-pointer"
                         } else {
                             if is_selected {
-                                card_style = face_bg + " w-[76px] h-[106px] p-0 rounded-lg border-2 border-indigo-700 items-center justify-center relative select-none overflow-hidden cursor-pointer ring-4 ring-indigo-400/60 shadow-2xl z-30 -mt-0.5"
+                                card_style = face_bg + " w-[76px] h-[106px] p-0 rounded-lg border-2 border-primary items-center justify-center relative select-none overflow-hidden cursor-pointer ring-4 ring-primary/60 shadow-2xl z-30 -mt-0.5"
                             } else {
-                                card_style = face_bg + " w-[76px] h-[106px] p-0 rounded-lg border border-slate-300 items-center justify-center relative select-none overflow-hidden cursor-pointer"
+                                card_style = face_bg + " w-[76px] h-[106px] p-0 rounded-lg border border-border items-center justify-center relative select-none overflow-hidden cursor-pointer"
                             }
                         }
                     } else {
@@ -1281,22 +1281,22 @@ store KlondikeStore {
                         // 牌身仍完整渲染（CardFace only_corners：chrome 全高 + 仅顶栏文字）
                         // 命中条透明叠在顶上，不改牌身样式
                         if is_selected {
-                            card_style = "w-[76px] h-[26px] p-0 rounded-t-lg bg-transparent border-0 shrink-0 cursor-pointer select-none ring-2 ring-indigo-400/60 z-30"
+                            card_style = "w-[76px] h-[26px] p-0 rounded-t-lg bg-transparent border-0 shrink-0 cursor-pointer select-none ring-2 ring-primary/60 z-30"
                         } else {
                             card_style = "w-[76px] h-[26px] p-0 rounded-t-lg bg-transparent border-0 shrink-0 cursor-pointer select-none"
                         }
                         visual_class = "w-[76px] h-[106px] mt-[-26px] relative select-none shrink-0 overflow-hidden"
                     }
 
-                    var body_class str = face_bg + " w-[76px] h-[106px] rounded-lg border border-slate-300 text-slate-900 justify-start p-1.5 relative overflow-hidden shrink-0 shadow-md"
+                    var body_class str = face_bg + " w-[76px] h-[106px] rounded-lg border border-border text-slate-900 justify-start p-1.5 relative overflow-hidden shrink-0 shadow-md"
                     if is_down {
-                        body_class = face_bg + " w-[76px] h-[106px] rounded-lg border-2 border-indigo-300/50 items-center justify-center overflow-hidden shrink-0"
+                        body_class = face_bg + " w-[76px] h-[106px] rounded-lg border-2 border-primary/50 items-center justify-center overflow-hidden shrink-0"
                         if is_selected {
-                            body_class = face_bg + " w-[76px] h-[106px] rounded-lg border-2 border-indigo-400 ring-4 ring-indigo-400/60 items-center justify-center overflow-hidden shrink-0 shadow-2xl"
+                            body_class = face_bg + " w-[76px] h-[106px] rounded-lg border-2 border-primary ring-4 ring-primary/60 items-center justify-center overflow-hidden shrink-0 shadow-2xl"
                         }
                     } else {
                         if is_selected {
-                            body_class = face_bg + " w-[76px] h-[106px] rounded-lg border-2 border-indigo-700 ring-4 ring-indigo-400/60 text-slate-900 justify-start p-1.5 relative overflow-hidden shrink-0 shadow-2xl z-30"
+                            body_class = face_bg + " w-[76px] h-[106px] rounded-lg border-2 border-primary ring-4 ring-primary/60 text-slate-900 justify-start p-1.5 relative overflow-hidden shrink-0 shadow-2xl z-30"
                         }
                     }
 
