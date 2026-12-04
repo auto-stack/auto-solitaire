@@ -855,7 +855,7 @@ store KlondikeStore {
                     if col_idx == 2 { .col2_cards.push(c_item) }
                     if col_idx == 3 { .col3_cards.push(c_item) }
                     if col_idx == 4 { .col4_cards.push(c_item) }
-                    if col_idx == 5 { col_idx == 5; .col5_cards.push(c_item) }
+                    if col_idx == 5 { .col5_cards.push(c_item) }
                     if col_idx == 6 { .col6_cards.push(c_item) }
                 }
 

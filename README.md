@@ -11,6 +11,7 @@
 ```sh
 auto run
 auto run -r vm
+python tests/ace_acceptance.py -v   # ACE 验收（auto-os PLAN-064 / B-A05）
 ```
 
 前端端口：`17846`。后端端口：`17847`。
