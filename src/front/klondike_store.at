@@ -22,6 +22,57 @@ type UndoSnapshot {
     moves int
 }
 
+type WasteCardView {
+    id int
+    rank int
+    rank_text str
+    suit str
+    color_class str
+    is_court bool
+    court_badge str
+    is_face_down bool
+    is_selected bool
+    card_class str
+    svg_src str
+}
+
+type FoundationSlotView {
+    idx int
+    suit_name str
+    suit str
+    has_card bool
+    rank int
+    rank_text str
+    color_class str
+    is_court bool
+    court_badge str
+    is_selected bool
+    slot_class str
+    svg_src str
+}
+
+type TableauCardView {
+    id int
+    col int
+    idx int
+    rank int
+    rank_text str
+    suit str
+    color_class str
+    is_court bool
+    court_badge str
+    is_face_down bool
+    is_selected bool
+    is_top bool
+    needs_visual bool
+    wrapper_class str
+    card_class str
+    visual_class str
+    body_class str
+    bg_class str
+    svg_src str
+}
+
 store KlondikeStore {
     model {
         var skin_mode str = "vector"
@@ -78,7 +129,7 @@ store KlondikeStore {
         var stock_count int = 24
         var stock_count_label str = "24"
         var has_waste bool = false
-        var waste_card = {
+        var waste_card WasteCardView = WasteCardView {
             id: 0,
             rank: 0,
             rank_text: "",
@@ -92,14 +143,14 @@ store KlondikeStore {
             svg_src: ""
         }
 
-        var foundation_slots = []
-        var col0 = []
-        var col1 = []
-        var col2 = []
-        var col3 = []
-        var col4 = []
-        var col5 = []
-        var col6 = []
+        var foundation_slots []FoundationSlotView = []
+        var col0 []TableauCardView = []
+        var col1 []TableauCardView = []
+        var col2 []TableauCardView = []
+        var col3 []TableauCardView = []
+        var col4 []TableauCardView = []
+        var col5 []TableauCardView = []
+        var col6 []TableauCardView = []
     }
 
     msg {
@@ -1123,7 +1174,7 @@ store KlondikeStore {
                     "w-[76px] h-[106px] rounded-lg bg-gradient-to-br from-white via-white to-slate-50 hover:bg-slate-50 border border-border text-slate-900 justify-between shadow-md relative cursor-pointer select-none hover:border-primary/50"
                 }
 
-                .waste_card = {
+                .waste_card = WasteCardView {
                     id: w_id,
                     rank: w_rank,
                     rank_text: w_rtext,
@@ -1138,7 +1189,7 @@ store KlondikeStore {
                 }
             } else {
                 .has_waste = false
-                .waste_card = {
+                .waste_card = WasteCardView {
                     id: 0,
                     rank: 0,
                     rank_text: "",
@@ -1154,7 +1205,7 @@ store KlondikeStore {
             }
 
             // 2. 基础堆槽位 (4 堆)
-            var new_slots = []
+            var new_slots []FoundationSlotView = []
             var fi int = 0
             for fi < 4 {
                 var s_name str = "黑桃"
@@ -1194,7 +1245,7 @@ store KlondikeStore {
                         "w-[76px] h-[106px] rounded-lg bg-gradient-to-br from-white via-white to-slate-50 hover:bg-slate-50 border border-border text-slate-900 justify-between relative shadow-md select-none cursor-pointer hover:border-primary/50"
                     }
 
-                    new_slots.push({
+                    new_slots.push(FoundationSlotView {
                         idx: fi,
                         suit_name: s_name,
                         suit: s_suit,
@@ -1209,7 +1260,7 @@ store KlondikeStore {
                         svg_src: "/assets/cards/classic/" + f_rtext + "_" + s_suit + ".svg"
                     })
                 } else {
-                    new_slots.push({
+                    new_slots.push(FoundationSlotView {
                         idx: fi,
                         suit_name: s_name,
                         suit: s_suit,
@@ -1241,7 +1292,7 @@ store KlondikeStore {
                 if c_idx == 5 { raw_list = .col5_cards; c_down = .col5_down }
                 if c_idx == 6 { raw_list = .col6_cards; c_down = .col6_down }
 
-                var built_col = []
+                var built_col []TableauCardView = []
                 var i int = 0
                 for i < raw_list.len() {
                     var cid int = raw_list[i]
@@ -1324,7 +1375,7 @@ store KlondikeStore {
                         }
                     }
 
-                    built_col.push({
+                    built_col.push(TableauCardView {
                         id: cid,
                         col: c_idx,
                         idx: i,
