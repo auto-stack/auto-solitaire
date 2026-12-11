@@ -13,17 +13,23 @@ pub fn get_records() GameRecord {
 }
 
 pub fn record_start() GameRecord {
-    current_records.games_played = current_records.games_played + 1
+    let previous = current_records
+    current_records = GameRecord {
+        best_moves: previous.best_moves,
+        best_time_s: previous.best_time_s,
+        games_won: previous.games_won,
+        games_played: previous.games_played + 1,
+    }
     return current_records
 }
 
-pub fn record_win(moves: int, time_s: int) GameRecord {
-    current_records.games_won = current_records.games_won + 1
-    if current_records.best_moves == 0 || moves < current_records.best_moves {
-        current_records.best_moves = moves
-    }
-    if current_records.best_time_s == 0 || time_s < current_records.best_time_s {
-        current_records.best_time_s = time_s
+pub fn record_win(moves int, time_s int) GameRecord {
+    let previous = current_records
+    current_records = GameRecord {
+        best_moves: if previous.best_moves == 0 || moves < previous.best_moves { moves } else { previous.best_moves },
+        best_time_s: if previous.best_time_s == 0 || time_s < previous.best_time_s { time_s } else { previous.best_time_s },
+        games_won: previous.games_won + 1,
+        games_played: previous.games_played,
     }
     return current_records
 }

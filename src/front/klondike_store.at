@@ -1,3 +1,27 @@
+type UndoSnapshot {
+    stock []int
+    waste []int
+    c0 []int
+    c1 []int
+    c2 []int
+    c3 []int
+    c4 []int
+    c5 []int
+    c6 []int
+    d0 int
+    d1 int
+    d2 int
+    d3 int
+    d4 int
+    d5 int
+    d6 int
+    f0 []int
+    f1 []int
+    f2 []int
+    f3 []int
+    moves int
+}
+
 store KlondikeStore {
     model {
         var skin_mode str = "vector"
@@ -6,15 +30,15 @@ store KlondikeStore {
         var btn_svg_class str = "px-3 py-1.5 rounded-lg text-xs font-semibold border border-border hover:bg-secondary/60"
 
         var seed int = 12345
-        var stock_cards = []
-        var waste_cards = []
-        var col0_cards = []
-        var col1_cards = []
-        var col2_cards = []
-        var col3_cards = []
-        var col4_cards = []
-        var col5_cards = []
-        var col6_cards = []
+        var stock_cards []int = []
+        var waste_cards []int = []
+        var col0_cards []int = []
+        var col1_cards []int = []
+        var col2_cards []int = []
+        var col3_cards []int = []
+        var col4_cards []int = []
+        var col5_cards []int = []
+        var col6_cards []int = []
         var col0_down int = 0
         var col1_down int = 1
         var col2_down int = 2
@@ -22,10 +46,10 @@ store KlondikeStore {
         var col4_down int = 4
         var col5_down int = 5
         var col6_down int = 6
-        var f0_cards = []
-        var f1_cards = []
-        var f2_cards = []
-        var f3_cards = []
+        var f0_cards []int = []
+        var f1_cards []int = []
+        var f2_cards []int = []
+        var f3_cards []int = []
 
         var sel_source str = ""
         var sel_col int = 0
@@ -47,7 +71,7 @@ store KlondikeStore {
         var games_played int = 1
         var games_played_label str = "1"
 
-        var undo_stack = []
+        var undo_stack []UndoSnapshot = []
         var can_undo bool = false
         var undo_btn_class str = "px-3 py-1.5 rounded-lg text-xs font-medium border border-border text-muted-foreground cursor-not-allowed opacity-50"
 
@@ -127,7 +151,7 @@ store KlondikeStore {
             .ClearSelection()
 
             // 1. 初始化 52 张标准牌
-            var deck = []
+            var deck []int = []
             var i int = 0
             for i < 52 {
                 deck.push(i)
@@ -287,34 +311,34 @@ store KlondikeStore {
         }
 
         .PushUndoSnapshot -> {
-            var sc = []
+            var sc []int = []
             for item in .stock_cards { sc.push(item) }
-            var wc = []
+            var wc []int = []
             for item in .waste_cards { wc.push(item) }
-            var c0 = []
+            var c0 []int = []
             for item in .col0_cards { c0.push(item) }
-            var c1 = []
+            var c1 []int = []
             for item in .col1_cards { c1.push(item) }
-            var c2 = []
+            var c2 []int = []
             for item in .col2_cards { c2.push(item) }
-            var c3 = []
+            var c3 []int = []
             for item in .col3_cards { c3.push(item) }
-            var c4 = []
+            var c4 []int = []
             for item in .col4_cards { c4.push(item) }
-            var c5 = []
+            var c5 []int = []
             for item in .col5_cards { c5.push(item) }
-            var c6 = []
+            var c6 []int = []
             for item in .col6_cards { c6.push(item) }
-            var f0 = []
+            var f0 []int = []
             for item in .f0_cards { f0.push(item) }
-            var f1 = []
+            var f1 []int = []
             for item in .f1_cards { f1.push(item) }
-            var f2 = []
+            var f2 []int = []
             for item in .f2_cards { f2.push(item) }
-            var f3 = []
+            var f3 []int = []
             for item in .f3_cards { f3.push(item) }
 
-            .undo_stack.push({
+            .undo_stack.push(UndoSnapshot {
                 stock: sc,
                 waste: wc,
                 c0: c0,
@@ -791,7 +815,7 @@ store KlondikeStore {
                 .PushUndoSnapshot()
 
                 // 提取要移动的段
-                var moving_stack = []
+                var moving_stack []int = []
                 if .sel_source == "waste" {
                     moving_stack.push(.waste_cards.pop())
                 }
@@ -1207,7 +1231,7 @@ store KlondikeStore {
             // 3. 构建 7 列 Tableau
             var c_idx int = 0
             for c_idx < 7 {
-                var raw_list = []
+                var raw_list []int = []
                 var c_down int = 0
                 if c_idx == 0 { raw_list = .col0_cards; c_down = .col0_down }
                 if c_idx == 1 { raw_list = .col1_cards; c_down = .col1_down }
